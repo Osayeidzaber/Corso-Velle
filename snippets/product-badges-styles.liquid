@@ -48,4 +48,26 @@
     padding-block: var(--badge-rectangle-padding-block);
     padding-inline: var(--badge-rectangle-padding-inline);
   }
+
+  .product-badges--sold-out {
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  .product-badges__badge--sold-out {
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.25;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  }
+
+  .product-badges__stock-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
 {% endstylesheet %}

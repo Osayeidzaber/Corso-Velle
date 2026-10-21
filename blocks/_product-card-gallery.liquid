@@ -6,7 +6,7 @@
   {% unless product == blank %}
     {%- if product.available == false or product.compare_at_price > product.price -%}
       <div
-        class="product-badges product-badges--{{ settings.badge_position }}"
+        class="product-badges product-badges--{{ settings.badge_position }}{% if product.available == false %} product-badges--sold-out{% endif %}"
         style="
             --badge-border-radius: {{ settings.badge_corner_radius }}px;
             --badge-font-family: var(--font-{{ settings.badge_font_family }}--family); --badge-font-weight: var(--font-{{ settings.badge_font_family }}--weight); --badge-text-transform: {{ settings.badge_text_transform }};
@@ -15,19 +15,25 @@
         <div
           class="
             product-badges__badge product-badges__badge--rectangle
-            {% if product.available == false %} color-custom-badge-sold-out{% elsif product.compare_at_price > product.price %} color-custom-badge-sale{% endif %}
+            {% if product.available == false %} product-badges__badge--sold-out color-custom-badge-sold-out{% elsif product.compare_at_price > product.price %} color-custom-badge-sale{% endif %}
           "
         >
           {%- if product.available == false -%}
-            {{ 'content.product_badge_sold_out' | t }}
+            <svg class="product-badges__stock-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true" focusable="false">
+              <circle cx="8" cy="8" r="5.75" stroke="currentColor" stroke-width="1.5" />
+              <path d="m4 12 8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+            <span>{{ 'content.product_badge_sold_out' | t }}</span>
           {%- elsif product.compare_at_price > product.price -%}
             {{ 'content.product_badge_sale' | t }}
           {%- endif -%}
         </div>
       </div>
     {%- endif -%}
-    {% if product.available and settings.quick_add or settings.mobile_quick_add %}
-      {% render 'quick-add', product: product, section_id: section.id %}
+    {% if product.available %}
+      {% if settings.quick_add or settings.mobile_quick_add %}
+        {% render 'quick-add', product: product, section_id: section.id %}
+      {% endif %}
     {% endif %}
   {% endunless %}
 {% endcapture %}

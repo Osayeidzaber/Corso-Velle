@@ -60,7 +60,7 @@
 %}
 
 <product-card
-  class="product-card size-style"
+  class="product-card size-style{% if product.available == false and onboarding == false %} product-card--sold-out{% endif %}"
   style="{% render 'size-style', settings: block_settings %}"
   data-product-id="{{ product.id }}"
   id="product-card-{{ block.id }}"
@@ -86,7 +86,7 @@
     {% endunless %}
     class="product-card__link"
     ref="productCardLink"
-    aria-label="{{ product.title | escape }}"
+    aria-label="{{ product.title | escape }}{% if product.available == false and onboarding == false %} — {{ 'content.product_badge_sold_out' | t | escape }}{% endif %}"
   ></a>
   <div
     class="

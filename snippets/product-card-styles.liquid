@@ -50,6 +50,11 @@
     --cursor: pointer;
   }
 
+  /* Keep every image and hover video muted while leaving the stock badge readable. */
+  .product-card--sold-out .card-gallery :is(img, video, iframe) {
+    filter: grayscale(1) opacity(0.55);
+  }
+
   @media screen and (max-width: 749px) {
     .product-card slideshow-arrows .slideshow-control {
       display: none;
