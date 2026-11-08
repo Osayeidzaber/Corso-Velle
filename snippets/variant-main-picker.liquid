@@ -299,6 +299,18 @@ document.addEventListener('DOMContentLoaded', () => {
   const currentProductTags = {{ product_resource.tags | json }} || [];
   
   const allSizeCharts = {
+    "Leather Jacket": {
+      "M": {"Length": "25", "Chest": "42", "Sleeve": "23"},
+      "L": {"Length": "26", "Chest": "44", "Sleeve": "23.5"},
+      "XL": {"Length": "27", "Chest": "46", "Sleeve": "24"},
+      "XXL": {"Length": "28", "Chest": "48", "Sleeve": "24.5"}
+    },
+    "Denim Jacket": {
+      "M": {"Chest": "38", "Shoulder": "19", "Sleeve": "23", "Length": "24"},
+      "L": {"Chest": "40", "Shoulder": "20", "Sleeve": "23", "Length": "25"},
+      "XL": {"Chest": "42", "Shoulder": "20", "Sleeve": "24", "Length": "26"},
+      "XXL": {"Chest": "44", "Shoulder": "20", "Sleeve": "24", "Length": "27"}
+    },
     "Knitted Polo": {
       "M": {"Chest": "41", "Body Length": "26.00", "Shoulder": "18.00", "Sleeve Length": "9.50"},
       "L": {"Chest": "43", "Body Length": "27.00", "Shoulder": "19.00", "Sleeve Length": "9.50"},
